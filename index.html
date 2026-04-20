@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="vi" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài Tập Tiếng Anh 6 - Unit 11 - Grammar 3 - Conditional Sentences Type 1 (Essay)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+html,body{height:100%;margin:0;font-family:'Quicksand',sans-serif}
+*{box-sizing:border-box}
+.screen{display:none}.screen.active{display:block}
+.opt-btn{transition:all .2s}
+.opt-btn:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.opt-btn.selected{ring:3px;transform:scale(1.02)}
+.correct-answer{background:#d1fae5!important;border-color:#10b981!important;color:#065f46!important}
+.wrong-answer{background:#fee2e2!important;border-color:#ef4444!important;color:#991b1b!important}
+.drag-item{cursor:grab;user-select:none}.drag-item:active{cursor:grabbing}.drag-item.dragging{opacity:0.5;transform:scale(0.95)}.drop-zone{min-height:60px;border-radius:12px;transition:all 0.2s}.drop-zone.drag-over{background:#e0d5ff!important;border:2px dashed #7c3aed!important}
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js" type="text/javascript"></script>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full overflow-auto" style="background:linear-gradient(135deg,#667eea 0%,#764ba2 100%)">
+  <div id="app" class="h-full w-full flex items-center justify-center p-4">
+   <div id="loginScreen" class="screen active fade-in w-full max-w-md">
+    <div class="bg-white rounded-3xl shadow-2xl p-8 text-center">
+     <div class="text-5xl mb-4">
+      📚
+     </div>
+     <h1 id="mainTitle" class="text-2xl font-bold mb-1" style="color:#5b21b6">TRẮC NGHIỆM TIẾNG ANH 6</h1>
+     <p id="unitLabel" class="font-semibold mb-6" style="color:#7c3aed">UNIT 11 - GRAMMAR 3 - CONDITIONAL SENTENCES TYPE 1</p>
+     <div class="space-y-4 text-left">
+      <div><label class="block text-sm font-semibold text-gray-600 mb-1">Họ và tên</label> <input id="nameInput" type="text" placeholder="Nhập họ tên..." class="w-full px-4 py-3 rounded-xl border-2 border-purple-200 focus:border-purple-500 focus:outline-none text-lg">
+      </div>
+      <div><label class="block text-sm font-semibold text-gray-600 mb-1">Lớp</label> <input id="classInput" type="text" placeholder="VD: 6A1" class="w-full px-4 py-3 rounded-xl border-2 border-purple-200 focus:border-purple-500 focus:outline-none text-lg">
+      </div>
+      <div id="loginError" class="text-red-500 text-sm hidden">
+       Vui lòng nhập đầy đủ họ tên và lớp!
+      </div>
+     </div><button onclick="startQuiz()" class="mt-6 w-full py-3 rounded-xl text-white font-bold text-lg opt-btn" style="background:linear-gradient(135deg,#7c3aed,#5b21b6)">🚀 Bắt đầu làm bài</button> <button onclick="showScreen('historyScreen')" class="mt-3 w-full py-3 rounded-xl font-bold text-lg border-2 border-purple-300 text-purple-600 opt-btn">📊 Xem bảng tổng hợp</button>
+    </div>
+   </div>
+   <div id="quizScreen" class="screen fade-in w-full max-w-2xl">
+    <div class="bg-white rounded-3xl shadow-2xl p-6 md:p-8">
+     <div class="flex justify-between items-center mb-4"><span id="qCounter" class="font-bold text-purple-700 text-lg">Câu 1/50</span> <span id="timer" class="font-bold text-orange-500 text-lg">⏱ 00:00</span>
+     </div>
+     <div class="w-full bg-gray-200 rounded-full h-3 mb-6">
+      <div id="progressBar" class="h-3 rounded-full" style="width:0%;background:linear-gradient(90deg,#7c3aed,#a78bfa);transition:width 0.3s ease"></div>
+     </div>
+     <div id="questionArea"></div>
+     <div class="flex justify-between mt-6"><button id="prevBtn" onclick="prevQ()" class="px-5 py-2 rounded-xl font-semibold text-purple-600 border-2 border-purple-300 opt-btn disabled:opacity-40" disabled>← Trước</button> <button id="nextBtn" onclick="nextQ()" class="px-5 py-2 rounded-xl font-semibold text-white opt-btn" style="background:#7c3aed">Tiếp →</button>
+     </div><button id="submitBtn" onclick="submitQuiz()" class="hidden mt-4 w-full py-3 rounded-xl text-white font-bold text-lg opt-btn" style="background:linear-gradient(135deg,#f59e0b,#d97706)">📝 Nộp bài</button>
+    </div>
+   </div>
+   <div id="resultScreen" class="screen fade-in w-full max-w-2xl">
+    <div class="bg-white rounded-3xl shadow-2xl p-6 md:p-8 max-h-[90%] overflow-auto">
+     <div id="resultHeader" class="text-center mb-6"></div>
+     <div id="resultDetails" class="space-y-3"></div>
+     <div class="flex flex-col sm:flex-row gap-3 mt-6"><button onclick="resetQuiz()" class="flex-1 py-3 rounded-xl text-white font-bold opt-btn" style="background:linear-gradient(135deg,#7c3aed,#5b21b6)">🔄 Làm lại</button> <button onclick="showScreen('historyScreen')" class="flex-1 py-3 rounded-xl font-bold border-2 border-purple-300 text-purple-600 opt-btn">📊 Bảng tổng hợp</button>
+     </div>
+    </div>
+   </div>
+   <div id="historyScreen" class="screen fade-in w-full max-w-3xl">
+    <div class="bg-white rounded-3xl shadow-2xl p-6 md:p-8 max-h-[90%] overflow-auto">
+     <h2 class="text-2xl font-bold text-center mb-4" style="color:#5b21b6">📊 Bảng Tổng Hợp Kết Quả</h2>
+     <div id="historyTable" class="overflow-x-auto"></div>
+     <div class="flex flex-col sm:flex-row gap-3 mt-6"><button onclick="showScreen('loginScreen')" class="flex-1 py-3 rounded-xl text-white font-bold opt-btn" style="background:#7c3aed">← Quay lại</button> <button onclick="clearHistory()" class="flex-1 py-3 rounded-xl font-bold border-2 border-red-300 text-red-500 opt-btn">🗑 Xóa tất cả</button>
+     </div>
+     <div id="clearConfirm" class="hidden mt-3 p-4 bg-red-50 rounded-xl border border-red-200 text-center">
+      <p class="text-red-600 font-semibold mb-3">Bạn có chắc muốn xóa toàn bộ?</p><button onclick="confirmClear()" class="px-4 py-2 rounded-lg bg-red-500 text-white font-bold mr-2">Xóa</button> <button onclick="cancelClear()" class="px-4 py-2 rounded-lg border border-gray-300 font-bold">Hủy</button>
+     </div>
+    </div>
+   </div>
+  </div>
+  <script>
+const QUESTIONS_DATA=[
+{question:'If / you / study / hard / you / will / pass / the exam',expectedAnswer:'If you study hard, you will pass the exam.',hint:'Mệnh đề if + mệnh đề chính (will + V)'},
+{question:'If / it / rain / tomorrow / we / will / not / go / out',expectedAnswer:'If it rains tomorrow, we will not go out.',hint:'Dùng "rains" (thêm s) trong mệnh đề if'},
+{question:'She / will / be / happy / if / you / give / her / a / gift',expectedAnswer:'She will be happy if you give her a gift.',hint:'Mệnh đề chính trước, mệnh đề if sau'},
+{question:'If / he / does / not / come / we / will / start / without / him',expectedAnswer:'If he does not come, we will start without him.',hint:'Dùng "does not come" (phủ định)'},
+{question:'If / I / have / time / I / will / visit / you / tomorrow',expectedAnswer:'If I have time, I will visit you tomorrow.',hint:'Thêm "tomorrow" vào mệnh đề chính'},
+{question:'We / will / go / to / the / park / if / the / weather / is / nice',expectedAnswer:'We will go to the park if the weather is nice.',hint:'Dùng "is" trong mệnh đề if'},
+{question:'If / you / do / not / sleep / well / you / will / be / tired',expectedAnswer:'If you do not sleep well, you will be tired.',hint:'Dùng "do not sleep" (phủ định)'},
+{question:'He / will / pass / the / test / if / he / studies / harder',expectedAnswer:'He will pass the test if he studies harder.',hint:'Thêm "er" vào "study" thành "studies"'},
+{question:'If / it / is / sunny / next / weekend / we / will / have / a / picnic',expectedAnswer:'If it is sunny next weekend, we will have a picnic.',hint:'Thêm thời gian vào mệnh đề if'},
+{question:'She / will / forgive / you / if / you / say / sorry / to / her',expectedAnswer:'She will forgive you if you say sorry to her.',hint:'Thêm "to her" vào mệnh đề if'},
+{question:'If / we / work / hard / on / this / project / we / will / achieve / success',expectedAnswer:'If we work hard on this project, we will achieve success.',hint:'Thêm "on this project" vào mệnh đề if'},
+{question:'They / will / win / the / match / if / they / play / well / together',expectedAnswer:'They will win the match if they play well together.',hint:'Thêm "together" vào mệnh đề if'},
+{question:'If / you / do / not / hurry / you / will / miss / the / bus',expectedAnswer:'If you do not hurry, you will miss the bus.',hint:'Dùng "do not hurry" (phủ định)'},
+{question:'He / will / be / angry / if / you / break / his / favorite / toy',expectedAnswer:'He will be angry if you break his favorite toy.',hint:'Thêm "favorite" trước "toy"'},
+{question:'If / I / eat / too / much / dessert / I / will / feel / sick / later',expectedAnswer:'If I eat too much dessert, I will feel sick later.',hint:'Thêm "dessert" và "later"'},
+{question:'She / will / help / you / with / homework / if / you / ask / her / nicely',expectedAnswer:'She will help you with homework if you ask her nicely.',hint:'Thêm "with homework" và "nicely"'},
+{question:'If / you / exercise / regularly / every / day / you / will / be / healthy / and / strong',expectedAnswer:'If you exercise regularly every day, you will be healthy and strong.',hint:'Thêm "every day" và "and strong"'},
+{question:'They / will / go / on / vacation / to / the / beach / if / they / save / enough / money',expectedAnswer:'They will go on vacation to the beach if they save enough money.',hint:'Thêm "to the beach" vào mệnh đề chính'},
+{question:'If / it / does / not / snow / heavily / we / will / go / outside / and / play',expectedAnswer:'If it does not snow heavily, we will go outside and play.',hint:'Thêm "heavily" và "and play"'},
+{question:'He / will / succeed / in / life / if / he / never / gives / up / on / his / dreams',expectedAnswer:'He will succeed in life if he never gives up on his dreams.',hint:'Thêm "in life" và "on his dreams"'}
+];
+
+let questions=[],currentQ=0,answers=[],studentName="",studentClass="",timerInterval,seconds=0;
+
+function generateQuestions(){
+questions=QUESTIONS_DATA.slice(0,20).map(q=>({...q}));
+}
+
+function showScreen(id){
+document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+if(id==='historyScreen')renderHistory();
+}
+
+function startQuiz(){
+studentName=document.getElementById('nameInput').value.trim();
+studentClass=document.getElementById('classInput').value.trim();
+if(!studentName||!studentClass){document.getElementById('loginError').classList.remove('hidden');return}
+document.getElementById('loginError').classList.add('hidden');
+generateQuestions();
+currentQ=0;seconds=0;
+answers=new Array(questions.length).fill('');
+showScreen('quizScreen');
+renderQuestion();
+clearInterval(timerInterval);
+timerInterval=setInterval(()=>{seconds++;document.getElementById('timer').textContent='⏱ '+formatTime(seconds)},1000);
+}
+
+function formatTime(s){
+const m=Math.floor(s/60);
+const sec=s%60;
+return String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0');
+}
+
+function normalizeText(text){
+return text.toLowerCase().trim().replace(/[,\.!?;:\s]+/g,' ').replace(/^\s+|\s+$/g,'');
+}
+
+function renderQuestion(){
+const q=questions[currentQ];
+const n=currentQ+1,total=questions.length;
+document.getElementById('qCounter').textContent=`Câu ${n}/${total}`;
+document.getElementById('progressBar').style.width=(n/total*100)+'%';
+document.getElementById('prevBtn').disabled=currentQ===0;
+document.getElementById('nextBtn').style.display=currentQ===total-1?'none':'';
+document.getElementById('submitBtn').classList.toggle('hidden',currentQ!==total-1);
+
+let html=`<p class="text-sm font-bold mb-2 text-gray-500">Câu ${n}:</p>
+<p class="text-lg text-gray-800 font-bold mb-2">${q.question}</p>
+<p class="text-xs text-gray-500 mb-4 italic">💡 Gợi ý: ${q.hint}</p>
+<div class="mb-4">
+<label class="block text-sm font-semibold text-gray-600 mb-2">Viết câu hoàn chỉnh:</label>
+<textarea id="answer${currentQ}" class="w-full px-4 py-3 rounded-xl border-2 border-purple-300 focus:border-purple-500 focus:outline-none font-semibold text-gray-800 resize-none" rows="4" placeholder="Nhập câu của bạn tại đây...">${answers[currentQ]||''}</textarea>
+</div>`;
+document.getElementById('questionArea').innerHTML=html;
+document.getElementById('answer'+currentQ).focus();
+document.getElementById('answer'+currentQ).addEventListener('input',(e)=>{answers[currentQ]=e.target.value;});
+}
+
+function nextQ(){
+if(currentQ<questions.length-1){currentQ++;renderQuestion();}
+}
+
+function prevQ(){
+if(currentQ>0){currentQ--;renderQuestion();}
+}
+
+function checkAnswer(userAnswer,expectedAnswer){
+const user=normalizeText(userAnswer);
+const expected=normalizeText(expectedAnswer);
+return user===expected;
+}
+
+function submitQuiz(){
+clearInterval(timerInterval);
+let correct=0;
+questions.forEach((q,i)=>{
+if(checkAnswer(answers[i],q.expectedAnswer)){correct++;}
+});
+const score=Math.round(correct/questions.length*10*10)/10;
+const emoji=score>=8?'🎉':score>=5?'👍':'💪';
+
+let rh=`<div class="text-5xl mb-2">${emoji}</div>
+<h2 class="text-2xl font-bold" style="color:#5b21b6">${studentName} - Lớp ${studentClass}</h2>
+<p class="text-lg mt-2">Số câu đúng: <strong class="text-green-600">${correct}/${questions.length}</strong></p>
+<p class="text-2xl font-bold mt-1" style="color:#d97706">Điểm: ${score}/10</p>
+<p class="text-gray-500">Thời gian: ${formatTime(seconds)}</p>`;
+document.getElementById('resultHeader').innerHTML=rh;
+
+let rd='';
+questions.forEach((q,i)=>{
+const userAnswer=answers[i]||'';
+const isCorrect=checkAnswer(userAnswer,q.expectedAnswer);
+const icon=isCorrect?'✅':'❌';
+const cls=isCorrect?'correct-answer':'wrong-answer';
+rd+=`<div class="p-3 rounded-xl border ${cls} fade-in">
+<p class="font-bold">${icon} Câu ${i+1}</p>
+<p class="text-sm mb-2"><strong>Gợi ý:</strong> ${q.question}</p>
+<p class="text-sm"><strong>Đáp án đúng:</strong> <span class="text-green-600">${q.expectedAnswer}</span></p>
+${!isCorrect?`<p class="text-sm"><strong>Bạn viết:</strong> <span class="text-red-600">${userAnswer||'Không trả lời'}</span></p>`:''}
+</div>`;
+});
+document.getElementById('resultDetails').innerHTML=rd;
+
+const record={name:studentName,cls:studentClass,correct,total:questions.length,score,time:new Date().toLocaleString('vi-VN')};
+let hist=JSON.parse(localStorage.getItem('eng6_grammar3_results')||'[]');
+hist.push(record);
+localStorage.setItem('eng6_grammar3_results',JSON.stringify(hist));
+
+showScreen('resultScreen');
+}
+
+function renderHistory(){
+const hist=JSON.parse(localStorage.getItem('eng6_grammar3_results')||'[]');
+if(!hist.length){document.getElementById('historyTable').innerHTML='<p class="text-center text-gray-400 py-8">Chưa có kết quả nào.</p>';return}
+let t=`<table class="w-full text-sm border-collapse"><thead><tr class="text-white" style="background:#7c3aed">
+<th class="p-2 rounded-tl-lg">STT</th><th class="p-2">Họ tên</th><th class="p-2">Lớp</th><th class="p-2">Đúng</th><th class="p-2">Điểm</th><th class="p-2 rounded-tr-lg">Thời gian</th></tr></thead><tbody>`;
+hist.forEach((r,i)=>{
+const bg=i%2?'bg-purple-50':'bg-white';
+t+=`<tr class="${bg}"><td class="p-2 text-center">${i+1}</td><td class="p-2">${r.name}</td><td class="p-2 text-center">${r.cls}</td><td class="p-2 text-center">${r.correct}/${r.total}</td><td class="p-2 text-center font-bold" style="color:#d97706">${r.score}</td><td class="p-2 text-center text-xs">${r.time}</td></tr>`;
+});
+t+='</tbody></table>';
+document.getElementById('historyTable').innerHTML=t;
+}
+
+function clearHistory(){document.getElementById('clearConfirm').classList.remove('hidden')}
+function cancelClear(){document.getElementById('clearConfirm').classList.add('hidden')}
+function confirmClear(){localStorage.removeItem('eng6_grammar3_results');document.getElementById('clearConfirm').classList.add('hidden');renderHistory()}
+
+function resetQuiz(){showScreen('loginScreen')}
+
+const defaultConfig={quiz_title:'TRẮC NGHIỆM TIẾNG ANH 6',unit_label:'UNIT 11 - GRAMMAR 3 - CONDITIONAL SENTENCES TYPE 1',bg_color:'#667eea',accent_color:'#5b21b6',text_color:'#1f2937',btn_color:'#7c3aed',highlight_color:'#d97706',font_family:'Quicksand'};
+
+window.elementSdk.init({
+defaultConfig,
+onConfigChange:async(c)=>{
+document.getElementById('mainTitle').textContent=c.quiz_title||defaultConfig.quiz_title;
+document.getElementById('unitLabel').textContent=c.unit_label||defaultConfig.unit_label;
+const bg=c.bg_color||defaultConfig.bg_color;
+document.body.style.background=`linear-gradient(135deg,${bg} 0%,${c.accent_color||defaultConfig.accent_color} 100%)`;
+const font=c.font_family||defaultConfig.font_family;
+document.body.style.fontFamily=`${font}, sans-serif`;
+},
+mapToCapabilities:(c)=>({
+recolorables:[
+{get:()=>c.bg_color||defaultConfig.bg_color,set:v=>{c.bg_color=v;window.elementSdk.setConfig({bg_color:v})}},
+{get:()=>c.accent_color||defaultConfig.accent_color,set:v=>{c.accent_color=v;window.elementSdk.setConfig({accent_color:v})}},
+{get:()=>c.text_color||defaultConfig.text_color,set:v=>{c.text_color=v;window.elementSdk.setConfig({text_color:v})}},
+{get:()=>c.btn_color||defaultConfig.btn_color,set:v=>{c.btn_color=v;window.elementSdk.setConfig({btn_color:v})}},
+{get:()=>c.highlight_color||defaultConfig.highlight_color,set:v=>{c.highlight_color=v;window.elementSdk.setConfig({highlight_color:v})}}
+],
+borderables:[],
+fontEditable:{get:()=>c.font_family||defaultConfig.font_family,set:v=>{c.font_family=v;window.elementSdk.setConfig({font_family:v})}},
+fontSizeable:undefined
+}),
+mapToEditPanelValues:(c)=>new Map([['quiz_title',c.quiz_title||defaultConfig.quiz_title],['unit_label',c.unit_label||defaultConfig.unit_label]])
+});
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9ef3594411b002b6',t:'MTc3NjY3OTcxNi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
